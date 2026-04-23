@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Adivina el Número</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; background-color: #f4f4f9; }
+        .contenedor { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: inline-block; }
+        input { padding: 10px; width: 60px; font-size: 16px; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; margin: 5px; }
+        .btn-comprobar { background-color: #28a745; color: white; border: none; }
+        .btn-reiniciar { background-color: #dc3545; color: white; border: none; }
+        #mensaje { margin-top: 20px; font-weight: bold; font-size: 1.2em; color: #333; }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <h2>Adivina el número secreto (1-100)</h2>
+        
+        <input type="number" id="entradaUsuario" placeholder="0">
+        <br><br>
+        
+        <button class="btn-comprobar" onclick="comprobar()">Comprobar</button>
+        <button class="btn-reiniciar" onclick="reiniciar()">Reiniciar</button>
+
+        <p id="mensaje">Introduce un número para empezar</p>
+    </div>
+
+    <script>
+        // 1. Generar número secreto al azar entre 1 y 100
+        let numeroSecreto = Math.floor(Math.random() * 100) + 1;
+
+        function comprobar() {
+            // 2. Obtener el valor que escribió el usuario
+            let intento = document.getElementById("entradaUsuario").value;
+            let mensaje = document.getElementById("mensaje");
+
+            if (intento == "") {
+                mensaje.innerText = "Por favor, escribe un número.";
+                return;
+            }
+
+            // 3. Lógica de comparación
+            if (intento < numeroSecreto) {
+                mensaje.innerText = "El número es mayor ↑";
+                mensaje.style.color = "blue";
+            } else if (intento > numeroSecreto) {
+                mensaje.innerText = "El número es menor ↓";
+                mensaje.style.color = "orange";
+            } else {
+                mensaje.innerText = "¡ADIVINASTE! 🎉";
+                mensaje.style.color = "green";
+            }
+        }
+
+        function reiniciar() {
+            // 4. Resetear todo
+            numeroSecreto = Math.floor(Math.random() * 100) + 1;
+            document.getElementById("entradaUsuario").value = "";
+            document.getElementById("mensaje").innerText = "Juego reiniciado. ¡Suerte!";
+            document.getElementById("mensaje").style.color = "#333";
+        }
+    </script>
+
+</body>
+</html>
